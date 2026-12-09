@@ -1,4 +1,5 @@
-
+import json
+import os
 import streamlit as st
 
 st.set_page_config(
@@ -224,6 +225,71 @@ images = [
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-a-8DVzZI07SIAn2c6GbyqjlhqapaAI-ZuNcYe7Vk4Q&s=10"
 ]
 
+# Файл за запазване на любимите игри
+FAVORITES_FILE = "favorites.json"
+
+# Зареждане на любимите игри
+def load_favorites():
+    if os.path.exists(FAVORITES_FILE):
+        with open(FAVORITES_FILE, "r") as file:
+            return json.load(file)
+    return []
+
+# Запазване на любимите игри
+def save_favorites(favorites):
+    with open(FAVORITES_FILE, "w") as file:
+        json.dump(favorites, file)
+
+# Зареждаме любимите
+if "favorites" not in st.session_state:
+    st.session_state.favorites = load_favorites()
+
+
+# Заглавие на любимите
+st.markdown("## ❤️ MY FAVORITES")
+
+st.write("Your favorite games collection")
+
+favorite_games = st.session_state.favorites
+
+if len(favorite_games) == 0:
+    st.info("You haven't added any favorite games yet ❤️")
+
+else:
+    favorite_cols = st.columns(5)
+
+    for i, game in enumerate(favorite_games):
+
+        index = games.index(game)
+
+        with favorite_cols[i % 5]:
+
+            with st.container(border=True):
+
+                st.markdown(
+                    f"<div class='game-title'>{game}</div>",
+                    unsafe_allow_html=True
+                )
+
+                st.image(
+                    images[index],
+                    use_container_width=True
+                )
+
+                st.caption("✦ " + genres[index])
+
+                if st.button(
+                    "💔 REMOVE",
+                    key=f"remove_{index}",
+                    use_container_width=True
+                ):
+                    st.session_state.favorites.remove(game)
+                    save_favorites(st.session_state.favorites)
+                    st.rerun()
+
+st.divider()
+
+st.markdown("## 🎮 ALL GAMES")
 
 # ТЪРСАЧКА
 st.write("")
@@ -263,13 +329,30 @@ for i in range(len(games)):
                 st.caption("✦ " + genres[i])
 
                 if st.button(
-                    "EXPLORE GAME",
-                    key=f"game_{i}",
-                    use_container_width=True
-                ):
-                    st.success(
-                        "🎮 You selected " + games[i]
-                    )
+    "EXPLORE GAME",
+    key=f"game_{i}",
+    use_container_width=True
+):
+    st.success("🎮 You selected " + games[i])
+
+# Бутон за любими
+if games[i] in st.session_state.favorites:
+    favorite_label = "❤️ ADDED TO FAVORITES"
+else:
+    favorite_label = "🤍 ADD TO FAVORITES"
+
+if st.button(
+    favorite_label,
+    key=f"favorite_{i}",
+    use_container_width=True
+):
+    if games[i] in st.session_state.favorites:
+        st.session_state.favorites.remove(games[i])
+    else:
+        st.session_state.favorites.append(games[i])
+
+    save_favorites(st.session_state.favorites)
+    st.rerun()
 
 
 # ДОЛЕН ТЕКСТ
