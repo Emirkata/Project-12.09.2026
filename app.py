@@ -247,36 +247,52 @@ if "favorites" not in st.session_state:
 
 # Заглавие на любимите
 
+
+# MY FAVORITES
 st.markdown("## ❤️ MY FAVORITES")
 
-favorite_cols = st.columns(5)
+if not st.session_state.favorites:
+    st.info("Your favorites collection is empty ❤️")
 
-for i, game in enumerate(st.session_state.favorites):
+else:
+    favorite_cols = st.columns(5)
 
-    # Намираме правилната игра
-    index = games.index(game)
+    for position, favorite_game in enumerate(
+        st.session_state.favorites
+    ):
 
-    with favorite_cols[i % 5]:
+        # Намираме индекса на конкретната игра
+        game_index = games.index(favorite_game)
 
-        with st.container(border=True):
+        with favorite_cols[position % 5]:
 
-            st.markdown(
-                f"<div class='game-title'>{game}</div>",
-                unsafe_allow_html=True
-            )
+            with st.container(border=True):
 
-            st.image(
-                images[index],
-                use_container_width=True
-            )
+                st.markdown(
+                    f"<div class='game-title'>{favorite_game}</div>",
+                    unsafe_allow_html=True
+                )
 
-            st.caption("✦ " + genres[index])
+                st.image(
+                    images[game_index],
+                    use_container_width=True
+                )
 
-            if st.button("💔 REMOVE", key=f"remove_{i}"):
-                st.session_state.favorites.remove(game)
-                save_favorites(st.session_state.favorites)
-                st.rerun()
+                st.caption("✦ " + genres[game_index])
 
+                if st.button(
+                    "💔 REMOVE",
+                    key=f"remove_favorite_{position}"
+                ):
+                    st.session_state.favorites.remove(
+                        favorite_game
+                    )
+
+                    save_favorites(
+                        st.session_state.favorites
+                    )
+
+                    st.rerun()
 
 st.divider()
 
@@ -332,6 +348,22 @@ if st.button(
 # Бутон за любими
 
 # Бутон за любими
+if st.button(
+    "❤️ ADD TO FAVORITES",
+    key=f"favorite_{i}",
+    use_container_width=True
+):
+
+    selected_game = games[i]
+
+    if selected_game not in st.session_state.favorites:
+
+        st.session_state.favorites.append(selected_game)
+
+        save_favorites(st.session_state.favorites)
+
+    st.rerun()
+    
 is_favorite = games[i] in st.session_state.favorites
 
 if is_favorite:
