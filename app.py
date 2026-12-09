@@ -346,8 +346,6 @@ if st.button(
 
 
 # Бутон за любими
-
-# Бутон за любими
 if st.button(
     "❤️ ADD TO FAVORITES",
     key=f"favorite_{i}",
@@ -364,6 +362,7 @@ if st.button(
 
     st.rerun()
     
+# Бутон за любими
 is_favorite = games[i] in st.session_state.favorites
 
 if is_favorite:
