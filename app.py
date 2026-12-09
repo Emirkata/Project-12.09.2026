@@ -344,24 +344,6 @@ if st.button(
 ):
     st.success("🎮 You selected " + games[i])
 
-
-# Бутон за любими
-if st.button(
-    "❤️ ADD TO FAVORITES",
-    key=f"favorite_{i}",
-    use_container_width=True
-):
-
-    selected_game = games[i]
-
-    if selected_game not in st.session_state.favorites:
-
-        st.session_state.favorites.append(selected_game)
-
-        save_favorites(st.session_state.favorites)
-
-    st.rerun()
-    
 # Бутон за любими
 is_favorite = games[i] in st.session_state.favorites
 
