@@ -1,67 +1,184 @@
 
 import streamlit as st
 
-# Настройки на страницата
 st.set_page_config(
-    page_title="Your Game Hub",
+    page_title="NEXUS | Game Hub",
     page_icon="🎮",
     layout="wide"
 )
 
-# Дизайн с CSS
+# LUXURY GAMING DESIGN
 st.markdown("""
 <style>
+
+/* Черен фон */
 .stApp {
-    background-color: #f5f6f8;
+    background: radial-gradient(
+        circle at top,
+        #191923 0%,
+        #09090d 45%,
+        #030305 100%
+    );
+    color: white;
 }
 
+/* Скриване на Streamlit менюта */
+#MainMenu, footer, header {
+    visibility: hidden;
+}
+
+/* Основен контейнер */
+.block-container {
+    padding-top: 1rem;
+    max-width: 1500px;
+}
+
+/* Навигация */
 .navbar {
-    background-color: #168bd2;
-    padding: 18px;
+    background: linear-gradient(90deg, #101018, #20202c);
+    border: 1px solid #343443;
+    border-radius: 15px;
+    padding: 20px;
     color: white;
     font-size: 19px;
     font-weight: bold;
-    margin-bottom: 30px;
+    box-shadow: 0 0 25px #7b2cff22;
+    margin-bottom: 45px;
 }
 
-h1 {
+/* Главно заглавие */
+.main-title {
     text-align: center;
-    color: #435568;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: white;
+    text-shadow: 0 0 15px #8b5cf6,
+                 0 0 35px #6d28d9;
+    animation: glow 3s infinite alternate;
 }
 
+.subtitle {
+    text-align: center;
+    color: #9999aa;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+/* Анимация на заглавието */
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #7c3aed;
+    }
+    to {
+        text-shadow: 0 0 25px #a855f7,
+                     0 0 50px #7c3aed;
+    }
+}
+
+/* Карти */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: linear-gradient(145deg, #191923, #0d0d13);
+    border: 1px solid #39394b;
+    border-radius: 18px;
+    padding: 12px;
+    box-shadow: 0 5px 20px #000000aa;
+    transition: all 0.35s ease;
+}
+
+/* Ефект при посочване */
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-9px) scale(1.02);
+    border-color: #a855f7;
+    box-shadow: 0 0 25px #9333ea66;
+}
+
+/* Имена на игрите */
 .game-title {
+    color: white;
     text-align: center;
-    color: #435568;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: bold;
+    min-height: 48px;
+    text-shadow: 0 0 10px #9333ea55;
 }
+
+/* Снимки */
+div[data-testid="stImage"] img {
+    border-radius: 12px;
+    border: 1px solid #44445a;
+    transition: 0.4s;
+}
+
+div[data-testid="stImage"] img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px #9333ea;
+}
+
+/* Бутони */
+.stButton button {
+    background: linear-gradient(90deg, #6d28d9, #9333ea);
+    color: white;
+    border: 1px solid #a855f7;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.stButton button:hover {
+    background: linear-gradient(90deg, #9333ea, #c084fc);
+    color: white;
+    box-shadow: 0 0 20px #9333ea99;
+    transform: scale(1.04);
+}
+
+/* Търсачка */
+.stTextInput input {
+    background-color: #15151f;
+    color: white;
+    border: 1px solid #7040a5;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.stTextInput input:focus {
+    border-color: #c084fc;
+    box-shadow: 0 0 15px #9333ea66;
+}
+
+/* Разделител */
+hr {
+    border-color: #393044;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
-# Навигационна лента
+
+# НАВИГАЦИЯ
 st.markdown("""
 <div class="navbar">
-🎮 &nbsp; Your Game Hub
-&nbsp;&nbsp;&nbsp; | &nbsp; Search game
-&nbsp;&nbsp;&nbsp; | &nbsp; Your collection
-&nbsp;&nbsp;&nbsp; | &nbsp; What do you want to play today?
+🎮 &nbsp; NEXUS GAMING
+&nbsp;&nbsp; | &nbsp; EXPLORE
+&nbsp;&nbsp; | &nbsp; MY COLLECTION
+&nbsp;&nbsp; | &nbsp; DISCOVER
 </div>
 """, unsafe_allow_html=True)
 
-# Заглавие
-st.title("Your list of games")
 
-st.write(" ")
+# ЗАГЛАВИЕ
+st.markdown("""
+<div class="main-title">
+NEXUS GAME HUB
+</div>
 
-# Поле за търсене
-search = st.text_input(
-    "",
-    placeholder="Pick up a game from your collection"
-)
+<div class="subtitle">
+YOUR ULTIMATE GAMING COLLECTION
+</div>
+""", unsafe_allow_html=True)
 
-# Масиви с информация за игрите
 
-# Масиви с информация за игрите
+# МАСИВИ С ИГРИ
 games = [
     "SOMA",
     "Quake III Arena",
@@ -107,44 +224,67 @@ images = [
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-a-8DVzZI07SIAn2c6GbyqjlhqapaAI-ZuNcYe7Vk4Q&s=10"
 ]
 
-# Извеждане на игрите
-st.write(" ")
 
+# ТЪРСАЧКА
+st.write("")
+search = st.text_input(
+    " ",
+    placeholder="🔍 Search your favorite game..."
+)
+
+st.write("")
+
+st.markdown("### ✦ YOUR GAME COLLECTION")
+
+st.write("")
+
+
+# ПОКАЗВАНЕ НА ИГРИТЕ
 cols = st.columns(5)
 
 for i in range(len(games)):
 
-    # Проверка за търсене
     if search.lower() in games[i].lower():
 
         with cols[i % 5]:
 
-            # Карта на играта
             with st.container(border=True):
 
                 st.markdown(
-                    f"<p class='game-title'>{games[i]}</p>",
+                    f'<div class="game-title">{games[i]}</div>',
                     unsafe_allow_html=True
                 )
 
-                # Картинка
-                st.image(images[i], use_container_width=True)
+                st.image(
+                    images[i],
+                    use_container_width=True
+                )
 
-                # Жанр
-                st.write("Genre:", genres[i])
+                st.caption("✦ " + genres[i])
 
-                # Бутон
                 if st.button(
-                    "Check out",
+                    "EXPLORE GAME",
                     key=f"game_{i}",
                     use_container_width=True
                 ):
                     st.success(
-                        "You selected " + games[i]
+                        "🎮 You selected " + games[i]
                     )
 
-# for започва цикъл.
-# i е променлива, която приема стойности от 0 до 4.
-# len(games) преброява колко игри има в масива.
-# range() създава поредица от индекси.
-# Цикълът ще се изпълни 5 пъти.
+
+# ДОЛЕН ТЕКСТ
+st.write("")
+st.divider()
+
+st.markdown("""
+<div style="
+text-align:center;
+color:#777788;
+padding:25px;
+letter-spacing:3px;
+">
+NEXUS GAMING © 2026
+<br><br>
+POWERED BY YOUR PASSION FOR GAMES
+</div>
+""", unsafe_allow_html=True)
