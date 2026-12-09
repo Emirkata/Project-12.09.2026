@@ -60,6 +60,8 @@ search = st.text_input(
 )
 
 # Масиви с информация за игрите
+
+# Масиви с информация за игрите
 games = [
     "SOMA",
     "Quake III Arena",
@@ -70,7 +72,9 @@ games = [
     "Baldur's Gate II",
     "Outlast",
     "Wolfenstein",
-    "Alien: Isolation"
+    "Alien: Isolation",
+    "Minecraft",
+    "GTA V"
 ]
 
 genres = [
@@ -83,7 +87,9 @@ genres = [
     "RPG",
     "Horror",
     "Action",
-    "Horror"
+    "Horror",
+    "Adventure",
+    "Action"
 ]
 
 images = [
@@ -94,9 +100,11 @@ images = [
     "images/borderlands.jpg",
     "images/fallout.jpg",
     "images/baldursgate2.jpg",
-    "images/outlast.jpg",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR780ghrRjZhyHtJ4oPB4clTr-Q3WSdpDm4f96awTK3Kw&s=10",
     "images/wolfenstein.jpg",
-    "images/alien.jpg"
+    "images/alien.jpg",
+    "https://store-images.s-microsoft.com/image/apps.17382.13510798885735219.9735d495-578c-4a4c-b892-3eb3a780b3a0.d3792486-cf98-40c0-a2c1-d6443f0e2b70",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-a-8DVzZI07SIAn2c6GbyqjlhqapaAI-ZuNcYe7Vk4Q&s=10"
 ]
 
 # Извеждане на игрите
