@@ -328,12 +328,15 @@ for i in range(len(games)):
 
                 st.caption("✦ " + genres[i])
 
-                if st.button(
+                
+# Бутон за разглеждане
+if st.button(
     "EXPLORE GAME",
     key=f"game_{i}",
     use_container_width=True
 ):
     st.success("🎮 You selected " + games[i])
+
 
 # Бутон за любими
 if games[i] in st.session_state.favorites:
