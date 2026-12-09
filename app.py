@@ -246,46 +246,37 @@ if "favorites" not in st.session_state:
 
 
 # Заглавие на любимите
+
 st.markdown("## ❤️ MY FAVORITES")
 
-st.write("Your favorite games collection")
+favorite_cols = st.columns(5)
 
-favorite_games = st.session_state.favorites
+for i, game in enumerate(st.session_state.favorites):
 
-if len(favorite_games) == 0:
-    st.info("You haven't added any favorite games yet ❤️")
+    # Намираме правилната игра
+    index = games.index(game)
 
-else:
-    favorite_cols = st.columns(5)
+    with favorite_cols[i % 5]:
 
-    for i, game in enumerate(favorite_games):
+        with st.container(border=True):
 
-        index = games.index(game)
+            st.markdown(
+                f"<div class='game-title'>{game}</div>",
+                unsafe_allow_html=True
+            )
 
-        with favorite_cols[i % 5]:
+            st.image(
+                images[index],
+                use_container_width=True
+            )
 
-            with st.container(border=True):
+            st.caption("✦ " + genres[index])
 
-                st.markdown(
-                    f"<div class='game-title'>{game}</div>",
-                    unsafe_allow_html=True
-                )
+            if st.button("💔 REMOVE", key=f"remove_{i}"):
+                st.session_state.favorites.remove(game)
+                save_favorites(st.session_state.favorites)
+                st.rerun()
 
-                st.image(
-                    images[index],
-                    use_container_width=True
-                )
-
-                st.caption("✦ " + genres[index])
-
-                if st.button(
-                    "💔 REMOVE",
-                    key=f"remove_{index}",
-                    use_container_width=True
-                ):
-                    st.session_state.favorites.remove(game)
-                    save_favorites(st.session_state.favorites)
-                    st.rerun()
 
 st.divider()
 
@@ -339,7 +330,11 @@ if st.button(
 
 
 # Бутон за любими
-if games[i] in st.session_state.favorites:
+
+# Бутон за любими
+is_favorite = games[i] in st.session_state.favorites
+
+if is_favorite:
     favorite_label = "❤️ ADDED TO FAVORITES"
 else:
     favorite_label = "🤍 ADD TO FAVORITES"
@@ -349,14 +344,15 @@ if st.button(
     key=f"favorite_{i}",
     use_container_width=True
 ):
-    if games[i] in st.session_state.favorites:
-        st.session_state.favorites.remove(games[i])
+    selected_game = games[i]
+
+    if selected_game in st.session_state.favorites:
+        st.session_state.favorites.remove(selected_game)
     else:
-        st.session_state.favorites.append(games[i])
+        st.session_state.favorites.append(selected_game)
 
     save_favorites(st.session_state.favorites)
     st.rerun()
-
 
 # ДОЛЕН ТЕКСТ
 st.write("")
